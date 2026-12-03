@@ -1,6 +1,6 @@
 using LinearAlgebra, Plots, Distributions, LaTeXStrings, SkewLinearAlgebra
 
-T = 10
+T = 5
 N = floor.(Int, exp2.(LinRange(log2(16), log2(4096), 7))) .÷ 2
 lc = zeros(length(N), T)
 lc2 = zeros(length(N), T)

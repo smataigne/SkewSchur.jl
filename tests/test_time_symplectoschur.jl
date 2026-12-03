@@ -15,7 +15,7 @@ time_symplectoschur_skew .= Inf
 time_randdiag .= Inf
 time_schur .= Inf
 
-Ntrials = 2
+Ntrials = 5
 for (i, n) ∈ enumerate(N)
     for _ ∈ 1:Ntrials
         X = Matrix(qr(randn(2n, 2n)).Q)

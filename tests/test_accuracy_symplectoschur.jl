@@ -1,7 +1,7 @@
 using LinearAlgebra, Plots, LaTeXStrings
 include("../src/symplectoschur.jl")
 include("../src/other_schur.jl")
-#=
+
 nthreads = 64
 BLAS.set_num_threads(nthreads)
 N = floor.(Int, 2 .^ LinRange(log2(512), log2(16384), 6)) .÷ 2
@@ -9,7 +9,7 @@ accuracy_schur = zeros(length(N))
 #accuracy_symplectoschur_sign = zeros(length(N))
 accuracy_symplectoschur_skew = zeros(length(N))
 accuracy_randdiag = zeros(length(N))
-Ntrials = 1
+Ntrials = 5
 for (i, n) ∈ enumerate(N)
     for _ ∈ 1:Ntrials
         X = Matrix(qr(randn(2n, 2n), NoPivot()).Q)
@@ -30,7 +30,7 @@ end
 accuracy_schur .= 2 .^ accuracy_schur
 accuracy_symplectoschur_skew .= 2 .^ accuracy_symplectoschur_skew
 accuracy_randdiag .= 2 .^ accuracy_randdiag
-=#
+
 P = plot(framestyle=:box, xscale=:log2, yscale=:log10, ticksfontfamily = "Computer Modern", fontfamily = "Computer Modern", legendfontfamily = "Computer Modern", titlefontfamily = "Computer Modern",
 legendfontsize = 12, labelfontsize = 15, tickfontsize = 12, legend=:topleft, xticks = 2N)
 #plot!(P, 2N, accuracy_symplectoschur_sign, label="Algorithm 6.1 with " *L" -i\mathrm{sign}(iX)", marker=:diamond, linestyle=:solid, color=:green)

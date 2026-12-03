@@ -68,7 +68,7 @@ n = 8192
 tnewton= zeros(4, 3)
 tsvd = zeros(4, 3)
 thybrid = zeros(4, 3)
-Ntrials = 1
+Ntrials = 5
 types =["random", "good", "bad"]
 for (j, type) in enumerate(types)
     for i in 1:Ntrials

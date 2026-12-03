@@ -1,7 +1,7 @@
 using LinearAlgebra, Plots, BenchmarkTools, LaTeXStrings
 include("../src/hamiltoschur.jl")
 include("../src/other_schur.jl")
-#=
+
 nthreads = 128
 BLAS.set_num_threads(nthreads)
 xticks = floor.(Int, 2 .^ LinRange(log2(1024), log2(32768), 6))
@@ -22,8 +22,8 @@ times_hamiltoschur_hybrid .= Inf
 times_householder_schur .= Inf
 times_hermitian_eigen .= Inf
 times_lapack_schur .= Inf
-=#
-Ntrials = 1
+
+Ntrials = 5
 for (i, n) ∈ enumerate(N)
     if i < 7
     for trial in 1:Ntrials
