@@ -1,5 +1,5 @@
 using LinearAlgebra, Plots, SkewLinearAlgebra
-include("hamiltoschur.jl")
+include("../src/hamiltoschur.jl")
 
 #=
 Numerical simulation of the transport equation
@@ -14,8 +14,8 @@ with c(x, y) and u(x, y, t).
 =#
 
 #Parameters
-BLAS.set_num_threads(12)
-nx = 100
+BLAS.set_num_threads(64)
+nx = 150
 n = nx * nx
 n2 = n ÷ 2
 dx = 2 / (nx - 1)
@@ -75,23 +75,22 @@ end
 
 A = -0.5 *(Cx * Dx + Dx * Cx + Cy * Dy + Dy * Cy)
 print("Matrix done\n")
-V = Matrix(qr(randn(n, n)).Q)
-print("QR done\n")
-A = V' * A * V
+V = I(n)
 skewhermitian!(A)
 Q2, v = hamiltoschur!(A; polar =:qr)
 print("Schur done\n")
 Q = V * Q2
-Σ = Diagonal(v)
+
 #=
+Σ = Diagonal(v)
 display(norm(A + A'))
 Q, v = hamiltoschur!(A; polar =:qr)
 Σ = Diagonal(v)
-=#
+
 display(norm(A * Q2 - Q2 * [zeros(n2, n2) -Σ; Σ zeros(n2,n2)]) / norm(A))
+=#
 
-
-
+println("Done with precomputations")
 function initial_density(x::Number,y::Number)
     θ = atan(y, x)
     θ2 = atan(y / x)
@@ -121,6 +120,7 @@ anim = @animate for t ∈ [0:dt:tf;tf:-dt:0]
     mul!(wf, Q, temp, 1, 0)
     heatmap(P, reshape(wf.^2, nx, nx), colorbar=false, clims=(0, maximum(wf.^2)), xticks =false, yticks = false, aspect_ratio =:equal)
 end
+
 script_dir = @__DIR__
-path = joinpath(script_dir, "./figures/transport2Dbis.gif")
+path = joinpath(script_dir, "../figures/transport2Dbis.gif")
 gif(anim, path, fps = 24)

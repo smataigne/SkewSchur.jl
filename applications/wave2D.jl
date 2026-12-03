@@ -10,7 +10,7 @@ uₜₜ - c² (uₓₓ + uᵧᵧ) = 0 with (x, y) ∈ [-1, 1]²,
 """
 
 BLAS.set_num_threads(64)
-nx = 150
+nx = 120
 n = nx * nx
 n2 = n ÷ 2
 dx = 2 / (nx - 1)
@@ -61,7 +61,7 @@ S = sin(Diagonal(E.S) .* dt)
 Exp = I(3n) + [(E.V * (C - I(n)) * E.Vt)  (-E.V * S * E.U'); (E.U * S * E.Vt)  E.U * (C - I(n)) * E.U']
 #A = c * [zeros(n, n) Dx Dy; Dx zeros(n, 2n) ; Dy zeros(n, 2n)]
 #CN = (I - dt/2 * A) \ (I + dt/2 * A)
-
+println("Done with precomputations")
 P = plot(framestyle=:none)
 
 
